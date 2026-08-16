@@ -1,0 +1,37 @@
+{
+    "version": 1,
+    "author": "Nitish Manoj Pawar",
+    "editor": "wokwi",
+    "parts": [
+        { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+        { "type": "wokwi-hc-sr04", "id": "sensorHand", "top": -150, "left": -100, "attrs": { "distance": "150" } },
+        { "type": "wokwi-hc-sr04", "id": "sensorBin", "top": -150, "left": 150, "attrs": { "distance": "30" } },
+        { "type": "wokwi-servo", "id": "servo1", "top": -120, "left": -280, "attrs": {} },
+        { "type": "wokwi-led", "id": "ledGreen", "top": 150, "left": 250, "attrs": { "color": "green" } },
+        { "type": "wokwi-led", "id": "ledRed", "top": 150, "left": 300, "attrs": { "color": "red" } },
+        { "type": "wokwi-resistor", "id": "r1", "top": 200, "left": 250, "attrs": { "value": "220" } },
+        { "type": "wokwi-resistor", "id": "r2", "top": 200, "left": 300, "attrs": { "value": "220" } },
+        { "type": "wokwi-buzzer", "id": "buzzer1", "top": -50, "left": 300, "attrs": {} }
+    ],
+    "connections": [
+        ["uno:5V", "sensorHand:VCC", "red", []],
+        ["uno:GND.1", "sensorHand:GND", "black", []],
+        ["uno:2", "sensorHand:TRIG", "green", []],
+        ["uno:3", "sensorHand:ECHO", "yellow", []],
+        ["uno:5V", "sensorBin:VCC", "red", []],
+        ["uno:GND.1", "sensorBin:GND", "black", []],
+        ["uno:4", "sensorBin:TRIG", "green", []],
+        ["uno:5", "sensorBin:ECHO", "yellow", []],
+        ["uno:5V", "servo1:V+", "red", []],
+        ["uno:GND.1", "servo1:GND", "black", []],
+        ["uno:9", "servo1:PWM", "orange", []],
+        ["uno:6", "ledGreen:A", "green", []],
+        ["ledGreen:C", "r1:1", "black", []],
+        ["r1:2", "uno:GND.2", "black", []],
+        ["uno:7", "ledRed:A", "red", []],
+        ["ledRed:C", "r2:1", "black", []],
+        ["r2:2", "uno:GND.2", "black", []],
+        ["uno:8", "buzzer1:2", "purple", []],
+        ["uno:GND.2", "buzzer1:1", "black", []]
+    ]
+}
